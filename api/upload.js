@@ -1,4 +1,5 @@
-const { handleUpload } = require('@vercel/blob/client');
+const { issueSignedToken } = require('@vercel/blob');
+const { handleUploadPresigned } = require('@vercel/blob/client');
 const { createClient } = require('@supabase/supabase-js');
 
 module.exports = async function handler(request, response) {
@@ -14,20 +15,34 @@ module.exports = async function handler(request, response) {
   }
 
   try {
-    const result = await handleUpload({
+    const result = await handleUploadPresigned({
       body: request.body,
       request,
-      onBeforeGenerateToken: async (pathname, clientPayload) => {
+      getSignedToken: async (pathname, clientPayload) => {
         const supabase = createClient(supabaseUrl, supabaseAnonKey);
         const { data: { user }, error } = await supabase.auth.getUser(clientPayload);
         if (error || user?.app_metadata?.role !== 'admin') {
           throw new Error('Acesso não autorizado para enviar imagens.');
         }
 
+        const allowedContentTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        const maximumSizeInBytes = 4 * 1024 * 1024;
+        const token = await issueSignedToken({
+          pathname,
+          operations: ['put'],
+          allowedContentTypes,
+          maximumSizeInBytes,
+          validUntil: Date.now() + 10 * 60 * 1000,
+        });
+
         return {
-          allowedContentTypes: ['image/jpeg', 'image/png', 'image/webp'],
-          maximumSizeInBytes: 4 * 1024 * 1024,
-          addRandomSuffix: true,
+          token,
+          urlOptions: {
+            allowedContentTypes,
+            maximumSizeInBytes,
+            addRandomSuffix: true,
+            allowOverwrite: false,
+          },
         };
       },
     });

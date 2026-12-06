@@ -154,11 +154,11 @@ const Admin = () => {
 
     setWorking(true);
     try {
-      const { upload } = await import('@vercel/blob/client');
+      const { uploadPresigned } = await import('@vercel/blob/client');
       const urls = [];
       for (const file of files) {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
-        const blob = await upload(`projects/${Date.now()}-${safeName}`, file, {
+        const blob = await uploadPresigned(`projects/${Date.now()}-${safeName}`, file, {
           access: 'public',
           handleUploadUrl: '/api/upload',
           clientPayload: session.access_token,
