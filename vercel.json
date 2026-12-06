@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/skills", "destination": "/index.html" },
+    { "source": "/curriculo", "destination": "/index.html" },
+    { "source": "/experience", "destination": "/index.html" },
+    { "source": "/Certificado_Python", "destination": "/index.html" },
+    { "source": "/CertificadoDevExpress", "destination": "/index.html" },
+    { "source": "/Andamento_Faculdade", "destination": "/index.html" }
+  ]
+}

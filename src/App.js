@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import './App.css';
 import Header from './components/Header';
 import Home from './components/home';
 import Curriculo from './components/Curriculo';
@@ -9,32 +10,27 @@ import Projects from './components/Projects';
 import ExperiencesAndEducation from './components/experiencias/ExperiencesAndEducation';
 import CertificadoPython from './components/VerCertificadoPython';
 import CertificadoDevExpress from './components/VerCertificadoDevExpress';
-import Andamento_Faculdade from './components/ver_andamento';
-
-
+import AndamentoFaculdade from './components/ver_andamento';
+import Admin from './components/Admin';
 const App = () => {
   return (
     <Router>
       <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/curriculo" element={<Curriculo />} />
-        <Route path="/skills" element={<SkillsSection />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/experience" element={<ExperiencesAndEducation />} />
-        <Route path="/Certificado_Python" element={<CertificadoPython />} />
-        <Route path="/CertificadoDevExpress" element={<CertificadoDevExpress />} />
-        <Route path="/Andamento_Faculdade" element={<Andamento_Faculdade />} />
-      </Routes>
-      <div style={appStyle}>
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/curriculo" element={<Curriculo />} />
+          <Route path="/skills" element={<SkillsSection />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/experience" element={<ExperiencesAndEducation />} />
+          <Route path="/Certificado_Python" element={<CertificadoPython />} />
+          <Route path="/CertificadoDevExpress" element={<CertificadoDevExpress />} />
+          <Route path="/Andamento_Faculdade" element={<AndamentoFaculdade />} />
+        </Routes>
+      </main>
       <Footer />
-      </div>
     </Router>
   );
-};
-const appStyle = {
-  display: 'flex',
-  flexDirection: 'column',
-  minHeight: '25vg', // Garante que o layout ocupe pelo menos a altura total da tela
 };
 export default App;

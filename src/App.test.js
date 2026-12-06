@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders portfolio navigation', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /marcos/i })).toBeInTheDocument();
+  expect(screen.getAllByRole('link', { name: /projetos/i }).length).toBeGreaterThan(0);
 });
